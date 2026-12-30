@@ -58,6 +58,10 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function formatInlineCode(str) {
+  return escapeHtml(str).replace(/`([^`]+)`/g, '<code class="mono" style="font-size:12px;background:var(--bg-surface-2);padding:1px 5px;border-radius:4px;">$1</code>');
+}
+
 function fmtNum(n) {
   return Number(n || 0).toLocaleString('en-US');
 }
@@ -147,12 +151,13 @@ function renderRadar() {
   $('#radar-fetched-at').textContent = `UTC ${String(fetched_at_utc).replace('T', ' ').replace('Z', '')}`;
 
   const topBucket = [...buckets].sort((a, b) => b.open_count - a.open_count)[0];
+  const stableRel = releases.find((r) => !String(r.tag_name || '').startsWith('canary')) || releases[0];
   const latestRel = releases[0];
   const kpis = [
     { label: 'GitHub Stars', value: fmtNum(repo.stargazers_count), note: `${fmtNum(repo.forks_count)} forks` },
     { label: 'Open Issues', value: fmtNum(repo.open_issues_count), note: `Pushed ${shortDate(repo.pushed_at)}` },
     { label: 'Top Friction Cluster', value: fmtNum(topBucket?.open_count || 0), note: topBucket?.short_label || 'N/A' },
-    { label: 'Latest Release', value: latestRel ? latestRel.tag_name.replace(/^canary\./, 'canary ') : 'N/A', note: latestRel ? shortDate(latestRel.published_at) : '' },
+    { label: 'Latest Stable', value: stableRel ? stableRel.tag_name : 'N/A', note: latestRel && latestRel !== stableRel ? `Canary ${shortDate(latestRel.published_at)}` : (stableRel ? shortDate(stableRel.published_at) : '') },
   ];
 
   $('#radar-kpis').innerHTML = kpis
@@ -219,7 +224,7 @@ function renderRadar() {
   ]
     .map(
       ([k, v, cls]) =>
-        `<div class="spec-row ${cls}"><div class="spec-key">${escapeHtml(k)}</div><div class="spec-val">${escapeHtml(v)}</div></div>`
+        `<div class="spec-row ${cls}"><div class="spec-key">${escapeHtml(k)}</div><div class="spec-val">${formatInlineCode(v)}</div></div>`
     )
     .join('');
 
@@ -251,7 +256,7 @@ function renderRadar() {
         <td><a href="${escapeHtml(iss.html_url)}" target="_blank" rel="noopener">${escapeHtml(iss.title)}</a></td>
         <td>${(iss.labels || []).map((lb) => `<span class="chip">${escapeHtml(lb)}</span>`).join('') || '<span class="muted">—</span>'}</td>
         <td class="num mono">${fmtNum(iss.comments)}</td>
-        <td class="num mono">${shortDate(iss.created_at)}</td>
+        <td class="num mono" style="white-space:nowrap;">${shortDate(iss.created_at)}</td>
       </tr>`
     )
     .join('');
@@ -500,7 +505,8 @@ function renderPaidCharts() {
   $('#paid-cac-chart').innerHTML = `
     <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="max-height:220px;" role="img" aria-label="Console CPA versus True Paying CAC">
       <line x1="${padL}" y1="${targetY}" x2="${svgW - padR}" y2="${targetY}" stroke="#10B981" stroke-dasharray="4 4" stroke-width="1.5" />
-      <text x="${svgW - padR}" y="${targetY - 5}" text-anchor="end" fill="#10B981" font-size="10" font-family="JetBrains Mono, monospace">Target $${state.paid.targetCac}</text>
+      <rect x="${padL}" y="${Math.max(2, targetY - 19)}" width="86" height="16" rx="4" fill="${isLight ? '#FFFFFF' : '#111318'}" opacity="0.92" />
+      <text x="${padL + 4}" y="${Math.max(13, targetY - 7)}" text-anchor="start" fill="#10B981" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">Target $${state.paid.targetCac}</text>
       <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="${grid}" />
       ${bars}
     </svg>
@@ -531,7 +537,8 @@ function renderPaidCharts() {
   $('#paid-payback-chart').innerHTML = `
     <svg viewBox="0 0 ${svgW} ${pH}" width="100%" style="max-height:175px;" role="img" aria-label="6-month cumulative collected cash per customer">
       <line x1="56" y1="${py(state.paid.targetCac)}" x2="${svgW - 32}" y2="${py(state.paid.targetCac)}" stroke="#3B82F6" stroke-dasharray="4 4" stroke-width="1.3" />
-      <text x="${svgW - 32}" y="${py(state.paid.targetCac) - 5}" text-anchor="end" fill="#3B82F6" font-size="10" font-family="JetBrains Mono, monospace">Target CAC $${state.paid.targetCac}</text>
+      <rect x="58" y="${Math.max(2, py(state.paid.targetCac) - 18)}" width="110" height="16" rx="4" fill="${isLight ? '#FFFFFF' : '#111318'}" opacity="0.92" />
+      <text x="62" y="${Math.max(13, py(state.paid.targetCac) - 6)}" text-anchor="start" fill="#3B82F6" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">Target CAC $${state.paid.targetCac}</text>
       <polyline points="${pts}" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round" />
       ${dots}
     </svg>`;
