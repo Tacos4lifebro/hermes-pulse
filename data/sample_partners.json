@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ptr-001",
+    "organization": "CloudScale Compute",
+    "contact_name": "Maya Lin",
+    "partner_type": "cloud_infra",
+    "region": "San Francisco, US",
+    "tz_offset_hours": -8,
+    "received_date": "2026-12-24",
+    "status": "new",
+    "summary": "Managed GPU cloud offering one-click self-hosted agent templates and shared marketplace billing for 40k developer teams.",
+    "ask": "Joint reference architecture and cloud marketplace listing launch in Q1.",
+    "next_step": "Send architecture brief to Engineering lead and confirm sandbox access.",
+    "scores": {
+      "strategic_fit": 5,
+      "technical_leverage": 5,
+      "distribution_reach": 4,
+      "execution_readiness": 4,
+      "signal_quality": 5
+    }
+  },
+  {
+    "id": "ptr-002",
+    "organization": "JadeOpen Model Lab",
+    "contact_name": "Wei Zhang",
+    "partner_type": "model_lab",
+    "region": "Hangzhou, China",
+    "tz_offset_hours": 8,
+    "received_date": "2026-12-26",
+    "status": "in_review",
+    "summary": "Open-weight reasoning model lab proposing native tool-calling eval collaboration and day-zero model router support.",
+    "ask": "Eval harness coordination and co-published benchmark blog post.",
+    "next_step": "Propose US East evening / China morning shoulder call with Engineering.",
+    "scores": {
+      "strategic_fit": 5,
+      "technical_leverage": 4,
+      "distribution_reach": 4,
+      "execution_readiness": 4,
+      "signal_quality": 4
+    }
+  },
+  {
+    "id": "ptr-003",
+    "organization": "Northstar Logistics Group",
+    "contact_name": "David Alvarez",
+    "partner_type": "enterprise_design_partner",
+    "region": "Chicago, US",
+    "tz_offset_hours": -6,
+    "received_date": "2026-12-20",
+    "status": "awaiting_handoff",
+    "summary": "Fortune 500 supply-chain operations org seeking a 150-seat customer-controlled VPC pilot with Okta SSO.",
+    "ask": "Scoped 60-day pilot plan, security packet, and kickoff dates.",
+    "next_step": "Hand off security checklist and pilot kickoff rubric to Enterprise / GTM.",
+    "scores": {
+      "strategic_fit": 4,
+      "technical_leverage": 3,
+      "distribution_reach": 5,
+      "execution_readiness": 4,
+      "signal_quality": 4
+    }
+  },
+  {
+    "id": "ptr-004",
+    "organization": "TraceCraft DevTools",
+    "contact_name": "Elena Novak",
+    "partner_type": "dev_tooling",
+    "region": "Berlin, Germany",
+    "tz_offset_hours": 1,
+    "received_date": "2026-12-27",
+    "status": "new",
+    "summary": "Open-source observability tool proposing an official agent trace exporter plugin and shared quickstart docs.",
+    "ask": "Review pull-request interface spec for OpenTelemetry spans.",
+    "next_step": "Share plugin interface doc and book US/EU morning overlap slot.",
+    "scores": {
+      "strategic_fit": 4,
+      "technical_leverage": 4,
+      "distribution_reach": 3,
+      "execution_readiness": 3,
+      "signal_quality": 4
+    }
+  },
+  {
+    "id": "ptr-005",
+    "organization": "OpenAgents Creator Collective",
+    "contact_name": "Samira Patel",
+    "partner_type": "community_creator",
+    "region": "New York, US",
+    "tz_offset_hours": -5,
+    "received_date": "2026-12-28",
+    "status": "new",
+    "summary": "Group of 12 technical YouTube educators offering monthly live build workshops featuring community-authored skills.",
+    "ask": "Early feature preview access and small workshop sponsorship credits.",
+    "next_step": "Draft workshop outline with DevRel / Community and track referral link.",
+    "scores": {
+      "strategic_fit": 4,
+      "technical_leverage": 2,
+      "distribution_reach": 4,
+      "execution_readiness": 4,
+      "signal_quality": 4
+    }
+  },
+  {
+    "id": "ptr-006",
+    "organization": "EdgeBox Mini Hardware",
+    "contact_name": "Kenji Sato",
+    "partner_type": "hardware",
+    "region": "Seattle, US",
+    "tz_offset_hours": -8,
+    "received_date": "2026-12-22",
+    "status": "new",
+    "summary": "Small-batch ARM appliance vendor exploring pre-flashed local agent demos for retail developer kits.",
+    "ask": "Hardware compatibility test and co-branded sticker bundle.",
+    "next_step": "Park in Q2 hardware backlog until ARM packaging spec stabilizes.",
+    "scores": {
+      "strategic_fit": 3,
+      "technical_leverage": 3,
+      "distribution_reach": 2,
+      "execution_readiness": 2,
+      "signal_quality": 3
+    }
+  },
+  {
+    "id": "ptr-007",
+    "organization": "Apex LeadGen Agency",
+    "contact_name": "Brad Carter",
+    "partner_type": "agency_pitch",
+    "region": "Austin, US",
+    "tz_offset_hours": -6,
+    "received_date": "2026-12-25",
+    "status": "new",
+    "summary": "Cold outbound pitch offering guaranteed B2B cold-email appointments for a $9,000 monthly retainer.",
+    "ask": "Book a 30-minute sales discovery call this week.",
+    "next_step": "Send polite decline template; no engineering or GTM follow-up.",
+    "scores": {
+      "strategic_fit": 1,
+      "technical_leverage": 1,
+      "distribution_reach": 2,
+      "execution_readiness": 2,
+      "signal_quality": 1
+    }
+  },
+  {
+    "id": "ptr-008",
+    "organization": "BulkSEO Backlink Network",
+    "contact_name": "Promo Desk",
+    "partner_type": "vendor_sales",
+    "region": "Remote",
+    "tz_offset_hours": 0,
+    "received_date": "2026-12-28",
+    "status": "declined",
+    "summary": "Unsolicited mass email selling 500 guest-post backlinks with no awareness of open-source AI tooling.",
+    "ask": "Reply with credit card invoice approval.",
+    "next_step": "No action needed; already declined.",
+    "scores": {
+      "strategic_fit": 0,
+      "technical_leverage": 0,
+      "distribution_reach": 1,
+      "execution_readiness": 1,
+      "signal_quality": 0
+    }
+  }
+]

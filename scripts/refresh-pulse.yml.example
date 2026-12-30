@@ -1,0 +1,38 @@
+name: Refresh Hermes Pulse Live Data
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch live NousResearch/hermes-agent snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_live_pulse.py --out data/hermes_live_snapshot.json
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if git diff --quiet data/hermes_live_snapshot.json; then
+            echo "No snapshot changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hermes_live_snapshot.json
+          git commit -m "chore: refresh live hermes-agent pulse snapshot"
+          git push

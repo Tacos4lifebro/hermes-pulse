@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hermes Pulse — Live Growth, Friction & Share Studio for NousResearch/hermes-agent</title>
+  <meta name="description" content="Live public telemetry, onboarding friction radar, skill share-card studio, paid-media CAC payback lab, and global partner overlap tool for NousResearch/hermes-agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">HP</div>
+        <div>
+          <div class="brand-title">Hermes Pulse</div>
+          <div class="brand-sub">Live telemetry for <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="live-status" class="status-pill">Loading snapshot…</span>
+        <button id="refresh-live-btn" class="btn btn-secondary" type="button">Refresh Live</button>
+        <button id="theme-toggle-btn" class="btn btn-ghost" type="button" aria-label="Toggle color theme">Light Mode</button>
+        <a class="btn btn-ghost" href="https://github.com/Tacos4lifebro/hermes-gtm-workflows" target="_blank" rel="noopener">GTM Skills</a>
+        <a class="btn btn-ghost" href="https://leveragelabstore.com" target="_blank" rel="noopener">LeverageLab</a>
+      </div>
+    </div>
+    <nav class="tab-nav" aria-label="Workspace modules">
+      <div class="container tab-nav-inner">
+        <button class="tab-btn active" type="button" data-tab="radar">Live Friction Radar</button>
+        <button class="tab-btn" type="button" data-tab="studio">Skill Share-Card Studio</button>
+        <button class="tab-btn" type="button" data-tab="paid">Paid Media &amp; Comparison Lab</button>
+        <button class="tab-btn" type="button" data-tab="partners">Partner Triage &amp; Overlap</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: LIVE FRICTION RADAR -->
+    <section id="tab-radar" class="tab-panel active" aria-label="Live Friction Radar">
+      <div class="kpi-grid" id="radar-kpis"></div>
+
+      <div class="grid-two-asymmetric">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Real Open-Issue Friction Clusters</h2>
+              <p class="muted">Click any bar to inspect live GitHub threads and the matching experiment spec.</p>
+            </div>
+            <span class="mono-tag" id="radar-fetched-at">Snapshot</span>
+          </div>
+          <div id="radar-bar-chart" class="chart-wrap"></div>
+          <div class="releases-strip" id="radar-releases"></div>
+        </div>
+
+        <div class="card" id="radar-spec-card">
+          <div class="card-head">
+            <div>
+              <h2 id="spec-title">PM / Growth Spec</h2>
+              <p class="muted" id="spec-owner">Owner</p>
+            </div>
+            <button id="copy-spec-btn" class="btn btn-primary btn-sm" type="button">Copy PM Spec</button>
+          </div>
+          <div id="spec-body" class="spec-body"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="issues-table-title">Open Issues</h2>
+            <p class="muted" id="issues-table-desc">Real public threads pulled directly from GitHub.</p>
+          </div>
+          <a id="issues-github-link" class="btn btn-secondary btn-sm" href="https://github.com/NousResearch/hermes-agent/issues" target="_blank" rel="noopener">Open on GitHub</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Title</th>
+                <th>Labels</th>
+                <th class="num">Comments</th>
+                <th class="num">Created</th>
+              </tr>
+            </thead>
+            <tbody id="radar-issues-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SKILL SHARE-CARD STUDIO -->
+    <section id="tab-studio" class="tab-panel" aria-label="Skill Share-Card Studio">
+      <div class="grid-two-studio">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Skill Input &amp; Live Audit</h2>
+              <p class="muted">Prototypes opt-in skill sharing with browser-side lint + security checks.</p>
+            </div>
+          </div>
+
+          <div class="preset-row" id="studio-presets"></div>
+
+          <div class="fetch-row">
+            <input id="studio-github-input" class="input mono" type="text" placeholder="owner/repo/path/to/skill (e.g. NousResearch/hermes-agent/skills/research/arxiv)" />
+            <button id="studio-fetch-btn" class="btn btn-secondary" type="button">Fetch SKILL.md</button>
+          </div>
+
+          <label class="field-label" for="studio-install-slug">Install Command Slug</label>
+          <input id="studio-install-slug" class="input mono" type="text" value="Tacos4lifebro/hermes-gtm-workflows/paid-attribution-auditor" />
+
+          <label class="field-label" for="studio-md-input">SKILL.md Source</label>
+          <textarea id="studio-md-input" class="textarea mono" rows="13" spellcheck="false"></textarea>
+
+          <div class="audit-summary" id="studio-audit-summary"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>1200×630 Share Card Preview</h2>
+              <p class="muted">Ready for X, LinkedIn, GitHub README, and community demos.</p>
+            </div>
+            <span id="studio-verdict-pill" class="verdict-pill safe">SAFE</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="share-card-canvas" width="1200" height="630"></canvas>
+          </div>
+
+          <div class="action-bar">
+            <button id="download-png-btn" class="btn btn-primary" type="button">Download PNG</button>
+            <button id="copy-install-btn" class="btn btn-secondary" type="button">Copy Install Cmd</button>
+            <button id="copy-badge-btn" class="btn btn-secondary" type="button">Copy Markdown Badge</button>
+          </div>
+
+          <div class="card-inset" id="studio-findings-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAID MEDIA & COMPARISON LAB -->
+    <section id="tab-paid" class="tab-panel" aria-label="Paid Media and Comparison Lab">
+      <div class="kpi-grid" id="paid-kpis"></div>
+
+      <div class="grid-two-asymmetric">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Spend, Overcount &amp; Expansion Controls</h2>
+              <p class="muted">Separate brand vs. non-brand search beside organic, or load a spend CSV locally.</p>
+            </div>
+            <label class="btn btn-secondary btn-sm file-btn">
+              Import CSV
+              <input id="paid-csv-input" type="file" accept=".csv" hidden />
+            </label>
+          </div>
+
+          <div id="paid-controls" class="controls-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Console CPA vs. True Paying CAC</h2>
+              <p class="muted">Exposes ad-console optimism relative to cash-verified paying customers.</p>
+            </div>
+          </div>
+          <div id="paid-cac-chart" class="chart-wrap"></div>
+
+          <div class="subhead">
+            <h3>6-Month Cumulative Cash per Customer (Upgrades + Renewals)</h3>
+          </div>
+          <div id="paid-payback-chart" class="chart-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Channel Decisions &amp; Measurement Gaps</h2>
+            <p class="muted">Deterministic SCALE / HOLD / CUT verdicts paired with blind-spot honesty.</p>
+          </div>
+        </div>
+        <div id="paid-decision-cards" class="decision-grid"></div>
+        <div class="gap-grid" id="paid-gaps"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Paid Search Comparison-Page Teardown</h2>
+            <p class="muted">Interactive before/after angle for converting cold non-brand search traffic.</p>
+          </div>
+          <div class="seg-toggle" role="group" aria-label="Comparison page view">
+            <button class="seg-btn active" type="button" data-teardown="after">After (Recommended)</button>
+            <button class="seg-btn" type="button" data-teardown="before">Before (Generic)</button>
+          </div>
+        </div>
+        <div id="paid-teardown-body" class="teardown-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PARTNER TRIAGE & OVERLAP -->
+    <section id="tab-partners" class="tab-panel" aria-label="Partner Triage and Overlap">
+      <div class="grid-two-studio">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Rubric Weights &amp; Live Queue</h2>
+              <p class="muted">Adjust criterion weights to re-rank inbound partners and protect engineering time.</p>
+            </div>
+          </div>
+          <div id="partner-weight-sliders" class="controls-grid compact"></div>
+
+          <div class="table-wrap" style="margin-top:16px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th class="num">Score</th>
+                  <th>Organization</th>
+                  <th>Owner</th>
+                  <th>TZ</th>
+                </tr>
+              </thead>
+              <tbody id="partner-queue-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="partner-detail-title">US ↔ Global Live Overlap</h2>
+              <p class="muted" id="partner-detail-sub">Click any partner row to inspect overlap and copy a 1-page brief.</p>
+            </div>
+            <button id="copy-brief-btn" class="btn btn-primary btn-sm" type="button">Copy 1-Page Brief</button>
+          </div>
+
+          <div class="fetch-row">
+            <label class="field-inline" for="us-tz-select">Operator Zone</label>
+            <select id="us-tz-select" class="input">
+              <option value="-5" selected>US Eastern (UTC-5)</option>
+              <option value="-6">US Central (UTC-6)</option>
+              <option value="-8">US Pacific (UTC-8)</option>
+            </select>
+            <select id="partner-tz-select" class="input">
+              <option value="8" selected>China / Hangzhou (UTC+8)</option>
+              <option value="1">Europe / Berlin (UTC+1)</option>
+              <option value="0">UK / London (UTC+0)</option>
+              <option value="-8">US Pacific (UTC-8)</option>
+              <option value="-6">US Central (UTC-6)</option>
+            </select>
+          </div>
+
+          <div id="overlap-summary" class="overlap-summary"></div>
+          <div id="overlap-grid-svg" class="chart-wrap"></div>
+          <div class="legend-row">
+            <span><i class="dot dot-pref"></i> Preferred (09:00–18:00 both)</span>
+            <span><i class="dot dot-flex"></i> Flexible (08:00–20:00 both)</span>
+            <span><i class="dot dot-off"></i> Async / off-hours</span>
+          </div>
+
+          <div class="card-inset" id="partner-brief-preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built by Jonathan Ortiz (<a href="https://github.com/Tacos4lifebro" target="_blank" rel="noopener">@Tacos4lifebro</a>) · Zero third-party runtime trackers</span>
+      <span>Live data: <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a> · <a href="https://github.com/Tacos4lifebro/hermes-pulse" target="_blank" rel="noopener">Source</a></span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,861 @@
+{
+  "repo": {
+    "full_name": "NousResearch/hermes-agent",
+    "description": "The agent that grows with you",
+    "homepage": "https://hermesagent.com",
+    "stargazers_count": 277572,
+    "forks_count": 63834,
+    "open_issues_count": 58193,
+    "pushed_at": "2026-12-30T02:35:29Z",
+    "html_url": "https://github.com/NousResearch/hermes-agent"
+  },
+  "releases": [
+    {
+      "tag_name": "canary.20261229T064713Z-v1.1.2",
+      "name": "Hermes Agent canary canary.20261229T064713Z-v1.1.2",
+      "published_at": "2026-12-29T07:44:36Z",
+      "html_url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261229T064713Z-v1.1.2"
+    },
+    {
+      "tag_name": "v1.1.2",
+      "name": "Hermes Agent v1.1.2",
+      "published_at": "2026-12-28T02:40:07Z",
+      "html_url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+    },
+    {
+      "tag_name": "canary.20261228T065539Z-v1.1.2",
+      "name": "Hermes Agent canary canary.20261228T065539Z-v1.1.2",
+      "published_at": "2026-12-28T07:33:44Z",
+      "html_url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T065539Z-v1.1.2"
+    },
+    {
+      "tag_name": "canary.20261228T024322Z-v1.1.2",
+      "name": "Hermes Agent canary canary.20261228T024322Z-v1.1.2",
+      "published_at": "2026-12-28T03:21:43Z",
+      "html_url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T024322Z-v1.1.2"
+    },
+    {
+      "tag_name": "canary.20261227T064431Z-v1.1.1",
+      "name": "Hermes Agent canary canary.20261227T064431Z-v1.1.1",
+      "published_at": "2026-12-27T07:22:30Z",
+      "html_url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261227T064431Z-v1.1.1"
+    }
+  ],
+  "buckets": [
+    {
+      "id": "desktop_os",
+      "label": "Desktop / macOS / Windows",
+      "short_label": "Desktop & OS",
+      "color": "#2563EB",
+      "description": "Cross-platform desktop app, Windows, and macOS setup/runtime friction.",
+      "open_count": 12795,
+      "issues": [
+        {
+          "number": 143547,
+          "title": "Unified gateway (#106742): open post-merge problems on main, continuing #134889",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/143547",
+          "comments": 92,
+          "reactions": 1,
+          "labels": [
+            "type/bug",
+            "comp/gateway",
+            "comp/cron",
+            "P2"
+          ],
+          "created_at": "2026-10-23T13:00:12Z"
+        },
+        {
+          "number": 127665,
+          "title": "[Bug]: Desktop renders one reply twice while its row is already committed (the overlay's fold exempts pending live rows)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/127665",
+          "comments": 60,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "P2",
+            "sweeper:risk-session-state",
+            "comp/desktop"
+          ],
+          "created_at": "2026-09-29T08:42:23Z"
+        },
+        {
+          "number": 127647,
+          "title": "Tracker: Desktop idle resource burn \u2014 renderer CPU/GPU, backend serve CPU, and memory (scope map for #122413 / #88288)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/127647",
+          "comments": 48,
+          "reactions": 0,
+          "labels": [
+            "type/perf",
+            "P2",
+            "comp/desktop",
+            "os/macos"
+          ],
+          "created_at": "2026-09-29T08:17:39Z"
+        },
+        {
+          "number": 38519,
+          "title": "[Feature]: Hermes Desktop frontend install only",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/38519",
+          "comments": 30,
+          "reactions": 56,
+          "labels": [
+            "type/feature",
+            "P2",
+            "needs-decision",
+            "comp/desktop"
+          ],
+          "created_at": "2026-06-03T22:35:39Z"
+        },
+        {
+          "number": 163051,
+          "title": "Tracker: Desktop redesign \u2014 bugs, UX problems and regressions since #152168",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/163051",
+          "comments": 29,
+          "reactions": 4,
+          "labels": [
+            "type/bug",
+            "P2",
+            "comp/desktop",
+            "area/sessions"
+          ],
+          "created_at": "2026-12-02T19:09:35Z"
+        },
+        {
+          "number": 137287,
+          "title": "[Bug]: Desktop transcript randomly duplicates, scatters/misorders, or drops user/assistant messages mid-session",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/137287",
+          "comments": 23,
+          "reactions": 1,
+          "labels": [
+            "type/bug",
+            "P2",
+            "needs-repro",
+            "sweeper:risk-session-state"
+          ],
+          "created_at": "2026-10-12T17:14:26Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Desktop & Core Agent",
+        "problem": "Platform-specific crashes, path differences, and profile-serving bugs break day-1 desktop trust across macOS, Linux, and Windows.",
+        "hypothesis": "Adding a 1-command pre-flight doctor check on first launch will cut platform-specific setup tickets and raise Day-1 activation.",
+        "metric": "First-session `first_tool_success` rate segmented by OS (macOS / Linux / Windows).",
+        "experiment": "Ship a pre-flight environment badge (`OK` / `Fix`) inside the desktop launcher and compare 14-day activation against control.",
+        "guardrail": "Keep launch latency under 2 seconds and zero external network calls during offline checks."
+      }
+    },
+    {
+      "id": "feature_demand",
+      "label": "Open Feature Requests",
+      "short_label": "Feature Demand",
+      "color": "#059669",
+      "description": "Highest-discussion community feature requests showing where users pull the roadmap.",
+      "open_count": 7434,
+      "issues": [
+        {
+          "number": 24770,
+          "title": "[Feature Discussion] Native multi-provider memory routing - single-provider limitation",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/24770",
+          "comments": 302,
+          "reactions": 2,
+          "labels": [
+            "type/feature",
+            "wontfix",
+            "comp/agent",
+            "comp/plugins"
+          ],
+          "created_at": "2026-05-13T02:59:38Z"
+        },
+        {
+          "number": 97681,
+          "title": "Let Bots collaborate across gateways",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/97681",
+          "comments": 40,
+          "reactions": 4,
+          "labels": [
+            "type/feature",
+            "comp/gateway",
+            "P3",
+            "needs-decision"
+          ],
+          "created_at": "2026-08-29T05:09:43Z"
+        },
+        {
+          "number": 64231,
+          "title": "chore(plugins): lifecycle-event catalog, hook taxonomy, and batch disposition of pending hook PRs",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/64231",
+          "comments": 33,
+          "reactions": 0,
+          "labels": [
+            "type/feature",
+            "comp/plugins",
+            "P3",
+            "needs-decision"
+          ],
+          "created_at": "2026-07-14T06:38:45Z"
+        },
+        {
+          "number": 23717,
+          "title": "RFC: Pluggable SessionDB Provider \u2014 PostgreSQL, MySQL, and Beyond",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/23717",
+          "comments": 32,
+          "reactions": 22,
+          "labels": [
+            "type/feature",
+            "comp/agent",
+            "P2",
+            "needs-decision"
+          ],
+          "created_at": "2026-05-11T10:08:53Z"
+        },
+        {
+          "number": 137924,
+          "title": "Plugin credentials: documented route for Google Workspace tokens (catalog rule 11)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/137924",
+          "comments": 32,
+          "reactions": 0,
+          "labels": [
+            "type/feature",
+            "comp/agent",
+            "comp/plugins",
+            "area/auth"
+          ],
+          "created_at": "2026-10-13T17:00:33Z"
+        },
+        {
+          "number": 10421,
+          "title": "[Feature] Turn-level live time context for current date/time awareness",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/10421",
+          "comments": 31,
+          "reactions": 10,
+          "labels": [
+            "type/feature",
+            "comp/agent",
+            "P2",
+            "needs-decision"
+          ],
+          "created_at": "2026-04-15T16:19:41Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Product & Community",
+        "problem": "High-comment feature requests signal unmet power-user demand scattered across 7,000+ open feature tickets.",
+        "hypothesis": "Grouping top-commented requests into quarterly public milestone votes raises contributor retention and reduces duplicate issues.",
+        "metric": "Duplicate feature-issue rate and % of shipped roadmap items linked to top-50 community threads.",
+        "experiment": "Pin a monthly top-10 community priorities board linked directly to acceptance criteria and PR owners.",
+        "guardrail": "Require clear scope acceptance criteria so community votes do not displace P0 reliability fixes."
+      }
+    },
+    {
+      "id": "tools_skills",
+      "label": "Tools & Skills Reliability",
+      "short_label": "Tools & Skills",
+      "color": "#3B82F6",
+      "description": "Tool dispatch, MCP wiring, memory patching, and skill execution bugs.",
+      "open_count": 2376,
+      "issues": [
+        {
+          "number": 143379,
+          "title": "RFC: THE DOC-CHAIN SUBSTRATE'S NETWORK \u2014 the read, the governance, the compaction",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/143379",
+          "comments": 155,
+          "reactions": 0,
+          "labels": [
+            "type/security",
+            "comp/agent",
+            "comp/tools",
+            "tool/file"
+          ],
+          "created_at": "2026-10-23T03:34:21Z"
+        },
+        {
+          "number": 158538,
+          "title": "Proactivity in Hermes",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/158538",
+          "comments": 31,
+          "reactions": 14,
+          "labels": [
+            "type/feature",
+            "comp/agent",
+            "comp/tools",
+            "comp/cron"
+          ],
+          "created_at": "2026-11-21T10:30:53Z"
+        },
+        {
+          "number": 62336,
+          "title": "[Security] Terminal environment snapshots capture credential-bearing env vars to disk",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/62336",
+          "comments": 22,
+          "reactions": 0,
+          "labels": [
+            "type/security",
+            "comp/tools",
+            "tool/terminal",
+            "backend/local"
+          ],
+          "created_at": "2026-07-10T22:33:44Z"
+        },
+        {
+          "number": 124583,
+          "title": "terminal tool: background hint references non-existent tool name process(action=...)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/124583",
+          "comments": 20,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "comp/tools",
+            "tool/terminal",
+            "backend/local"
+          ],
+          "created_at": "2026-09-27T00:06:32Z"
+        },
+        {
+          "number": 126622,
+          "title": "[Bug]: write_file permanently refuses on Windows (stat()/fstat() st_ctime_ns source mismatch in _file_version)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/126622",
+          "comments": 18,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "comp/tools",
+            "tool/file",
+            "P2"
+          ],
+          "created_at": "2026-09-28T15:34:23Z"
+        },
+        {
+          "number": 127942,
+          "title": "MCP `lazy: true` never engages: SDK default ttlMs=0 makes every schema-cache entry immediately expired",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/127942",
+          "comments": 17,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "duplicate",
+            "comp/agent",
+            "comp/tools"
+          ],
+          "created_at": "2026-09-29T14:43:09Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Agent Runtime & Eval",
+        "problem": "When advertised tools fail to dispatch or silently drop fields, users lose confidence in autonomous workflows immediately.",
+        "hypothesis": "Enforcing automated tool-schema smoke tests and linter checks in CI lowers regression reports and improves task completion.",
+        "metric": "Task completion rate on top-20 tool calls and mean time to detect advertised-but-nondispatchable regressions.",
+        "experiment": "Block merges when any registered tool lacks a dry-run schema contract test covering valid and malformed args.",
+        "guardrail": "Keep CI contract suite under 60 seconds using mocked local tool responses."
+      }
+    },
+    {
+      "id": "install_update",
+      "label": "Install & Update Friction",
+      "short_label": "Install & Update",
+      "color": "#10B981",
+      "description": "First-run install failures, path conflicts, updates, and migration breakage.",
+      "open_count": 1717,
+      "issues": [
+        {
+          "number": 178224,
+          "title": "[Feature]: Add a Local Model Doctor with a real inference check",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/178224",
+          "comments": 0,
+          "reactions": 0,
+          "labels": [
+            "type/feature",
+            "P3",
+            "comp/desktop",
+            "area/install-update"
+          ],
+          "created_at": "2026-12-28T15:53:18Z"
+        },
+        {
+          "number": 178270,
+          "title": "[opt20] Offload roster enumeration, update checks and payload resolution off the Electron main thread",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/178270",
+          "comments": 0,
+          "reactions": 0,
+          "labels": [
+            "type/perf",
+            "P2",
+            "comp/desktop",
+            "area/install-update"
+          ],
+          "created_at": "2026-12-28T16:34:24Z"
+        },
+        {
+          "number": 178433,
+          "title": "[Bug]: setup-hermes.sh deletes existing uv directory before moving replacement into place",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/178433",
+          "comments": 0,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "comp/cli",
+            "P2",
+            "P3"
+          ],
+          "created_at": "2026-12-28T20:50:01Z"
+        },
+        {
+          "number": 178482,
+          "title": "[Bug]: `hermes update` downloads each stable release twice, leaving duplicate packs in .git",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/178482",
+          "comments": 0,
+          "reactions": 0,
+          "labels": [
+            "type/perf",
+            "comp/cli",
+            "P2",
+            "area/install-update"
+          ],
+          "created_at": "2026-12-28T22:32:30Z"
+        },
+        {
+          "number": 179121,
+          "title": "Hermes 1.1.1 Windows: plugin activation refused by PM runtime ruamel.yaml import",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/179121",
+          "comments": 0,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "P3",
+            "area/install-update",
+            "os/windows"
+          ],
+          "created_at": "2026-12-29T13:56:53Z"
+        },
+        {
+          "number": 179521,
+          "title": "[Bug]: Linux install fails when HERMES_HOME is on a case-insensitive disk (folder shared from a Mac)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/179521",
+          "comments": 0,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "comp/cli",
+            "P2",
+            "area/install-update"
+          ],
+          "created_at": "2026-12-30T00:56:57Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Growth & Onboarding",
+        "problem": "Every failed install kills activation before a new user ever sees Hermes Agent complete one useful task.",
+        "hypothesis": "Replacing manual troubleshooting with a guided 3-step copyable installer + auto-recovery hint lifts install-to-first-prompt conversion.",
+        "metric": "`install` -> `first_prompt` -> `first_tool_success` funnel conversion across OSes.",
+        "experiment": "A/B test starter template + interactive pre-check modal against current CLI/desktop install flow (check SRM first).",
+        "guardrail": "Never block local demo/offline exploration behind mandatory API-key entry."
+      }
+    },
+    {
+      "id": "enterprise_team",
+      "label": "Enterprise / SSO / Slack / Teams",
+      "short_label": "Enterprise",
+      "color": "#1D4ED8",
+      "description": "Workforce adoption, SSO, Slack/Teams surfaces, and customer-controlled deployment demand.",
+      "open_count": 1677,
+      "issues": [
+        {
+          "number": 143379,
+          "title": "RFC: THE DOC-CHAIN SUBSTRATE'S NETWORK \u2014 the read, the governance, the compaction",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/143379",
+          "comments": 155,
+          "reactions": 0,
+          "labels": [
+            "type/security",
+            "comp/agent",
+            "comp/tools",
+            "tool/file"
+          ],
+          "created_at": "2026-10-23T03:34:21Z"
+        },
+        {
+          "number": 143547,
+          "title": "Unified gateway (#106742): open post-merge problems on main, continuing #134889",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/143547",
+          "comments": 92,
+          "reactions": 1,
+          "labels": [
+            "type/bug",
+            "comp/gateway",
+            "comp/cron",
+            "P2"
+          ],
+          "created_at": "2026-10-23T13:00:12Z"
+        },
+        {
+          "number": 78647,
+          "title": "Repo-wide godfile eradication: residual 2K tasks after #102117",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/78647",
+          "comments": 82,
+          "reactions": 1,
+          "labels": [
+            "type/refactor",
+            "comp/agent",
+            "P3",
+            "needs-decision"
+          ],
+          "created_at": "2026-08-04T16:38:17Z"
+        },
+        {
+          "number": 131859,
+          "title": "Cannot open a pull request via API: CreatePullRequest permission error (issue creation and fork PRs still work)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/131859",
+          "comments": 73,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "area/auth",
+            "P3",
+            "blocked"
+          ],
+          "created_at": "2026-10-03T00:17:13Z"
+        },
+        {
+          "number": 97681,
+          "title": "Let Bots collaborate across gateways",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/97681",
+          "comments": 40,
+          "reactions": 4,
+          "labels": [
+            "type/feature",
+            "comp/gateway",
+            "P3",
+            "needs-decision"
+          ],
+          "created_at": "2026-08-29T05:09:43Z"
+        },
+        {
+          "number": 105758,
+          "title": "Lifecycle guard false-positive blocks Node.js CLIs after Sep 3 scan-budget commits",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/105758",
+          "comments": 36,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "comp/cron",
+            "tool/terminal",
+            "backend/local"
+          ],
+          "created_at": "2026-09-08T11:35:22Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Enterprise & Partnerships",
+        "problem": "Teams moving from solo power users to company rollouts hit friction around Slack/Teams surfaces, SSO, and governance.",
+        "hypothesis": "Publishing a clear Managed vs. Customer-Controlled checklist and 60-day pilot playbook speeds design-partner kickoff.",
+        "metric": "Time from inbound enterprise inquiry to live-and-healthy pilot deployment and active agents per seat.",
+        "experiment": "Score every inbound team with a 5-criterion rubric and send P0/P1 prospects a 1-page kickoff spec within 48 hours.",
+        "guardrail": "Keep open-source self-hosting clearly separated from managed enterprise packaging."
+      }
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile (iOS & Android)",
+      "short_label": "Mobile",
+      "color": "#047857",
+      "description": "Pocket UX, voice notes, streaming parity, push notifications, and mobile onboarding.",
+      "open_count": 1289,
+      "issues": [
+        {
+          "number": 143547,
+          "title": "Unified gateway (#106742): open post-merge problems on main, continuing #134889",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/143547",
+          "comments": 92,
+          "reactions": 1,
+          "labels": [
+            "type/bug",
+            "comp/gateway",
+            "comp/cron",
+            "P2"
+          ],
+          "created_at": "2026-10-23T13:00:12Z"
+        },
+        {
+          "number": 127647,
+          "title": "Tracker: Desktop idle resource burn \u2014 renderer CPU/GPU, backend serve CPU, and memory (scope map for #122413 / #88288)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/127647",
+          "comments": 48,
+          "reactions": 0,
+          "labels": [
+            "type/perf",
+            "P2",
+            "comp/desktop",
+            "os/macos"
+          ],
+          "created_at": "2026-09-29T08:17:39Z"
+        },
+        {
+          "number": 97681,
+          "title": "Let Bots collaborate across gateways",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/97681",
+          "comments": 40,
+          "reactions": 4,
+          "labels": [
+            "type/feature",
+            "comp/gateway",
+            "P3",
+            "needs-decision"
+          ],
+          "created_at": "2026-08-29T05:09:43Z"
+        },
+        {
+          "number": 148341,
+          "title": "[Feature]: Mobile app (iOS/Android beta) has no i18n \u2014 ship the same 17-language UI the Desktop and web dashboard already have",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/148341",
+          "comments": 31,
+          "reactions": 5,
+          "labels": [
+            "type/feature",
+            "P1",
+            "area/i18n"
+          ],
+          "created_at": "2026-11-03T05:15:03Z"
+        },
+        {
+          "number": 38519,
+          "title": "[Feature]: Hermes Desktop frontend install only",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/38519",
+          "comments": 30,
+          "reactions": 56,
+          "labels": [
+            "type/feature",
+            "P2",
+            "needs-decision",
+            "comp/desktop"
+          ],
+          "created_at": "2026-06-03T22:35:39Z"
+        },
+        {
+          "number": 163051,
+          "title": "Tracker: Desktop redesign \u2014 bugs, UX problems and regressions since #152168",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/163051",
+          "comments": 29,
+          "reactions": 4,
+          "labels": [
+            "type/bug",
+            "P2",
+            "comp/desktop",
+            "area/sessions"
+          ],
+          "created_at": "2026-12-02T19:09:35Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Mobile Product & Growth",
+        "problem": "Mobile users expect voice-note parity, clear streaming feedback, and smooth reconnects from social click to installed app.",
+        "hypothesis": "Tightening App Store/Play Store copy around 1-tap mobile workflows and shipping voice-reply parity lifts Day-7 mobile retention.",
+        "metric": "Store-page install conversion rate and mobile Day-1 / Day-7 retention cohorts.",
+        "experiment": "Run sequential store-listing screenshot test paired with a 24-hour helpful task-prompt push (strictly opt-in).",
+        "guardrail": "Gate push frequency and measure opt-out rate alongside Day-7 retention."
+      }
+    },
+    {
+      "id": "auth_billing",
+      "label": "Auth & Billing",
+      "short_label": "Auth & Billing",
+      "color": "#2563EB",
+      "description": "Authentication, API keys, credits, subscriptions, and payment edge cases.",
+      "open_count": 1792,
+      "issues": [
+        {
+          "number": 131859,
+          "title": "Cannot open a pull request via API: CreatePullRequest permission error (issue creation and fork PRs still work)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/131859",
+          "comments": 73,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "area/auth",
+            "P3",
+            "blocked"
+          ],
+          "created_at": "2026-10-03T00:17:13Z"
+        },
+        {
+          "number": 137924,
+          "title": "Plugin credentials: documented route for Google Workspace tokens (catalog rule 11)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/137924",
+          "comments": 32,
+          "reactions": 0,
+          "labels": [
+            "type/feature",
+            "comp/agent",
+            "comp/plugins",
+            "area/auth"
+          ],
+          "created_at": "2026-10-13T17:00:33Z"
+        },
+        {
+          "number": 58226,
+          "title": "[Bug]: Anthropic OAuth usage renders low-usage windows as 100% used (utilization \u22641 wrongly scaled \u00d7100)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/58226",
+          "comments": 28,
+          "reactions": 14,
+          "labels": [
+            "type/bug",
+            "comp/agent",
+            "provider/anthropic",
+            "P2"
+          ],
+          "created_at": "2026-07-04T11:14:01Z"
+        },
+        {
+          "number": 527,
+          "title": "Feature: Gateway Permission Tiers \u2014 Role-Based Access Control (Owner/Admin/User/Guest) for Messenger Platforms",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/527",
+          "comments": 25,
+          "reactions": 27,
+          "labels": [
+            "type/feature",
+            "comp/gateway",
+            "tool/terminal",
+            "platform/telegram"
+          ],
+          "created_at": "2026-03-06T11:25:38Z"
+        },
+        {
+          "number": 62336,
+          "title": "[Security] Terminal environment snapshots capture credential-bearing env vars to disk",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/62336",
+          "comments": 22,
+          "reactions": 0,
+          "labels": [
+            "type/security",
+            "comp/tools",
+            "tool/terminal",
+            "backend/local"
+          ],
+          "created_at": "2026-07-10T22:33:44Z"
+        },
+        {
+          "number": 34390,
+          "title": "[Feature] dashboard: add --allowed-hosts flag for reverse-proxy and Tailscale access",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/34390",
+          "comments": 18,
+          "reactions": 3,
+          "labels": [
+            "type/feature",
+            "comp/cli",
+            "area/auth",
+            "area/config"
+          ],
+          "created_at": "2026-05-29T05:18:43Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Paid Media & Monetization",
+        "problem": "Confusing auth setup or billing failures kill paid-ad payback right at the moment a user tries to upgrade.",
+        "hypothesis": "Reconciling paid clicks directly to verified upgrades/renewals (not console signups) and fixing auth drop-off improves true LTV:CAC.",
+        "metric": "True CAC, refund rate, and 90-day collected cash per paid channel (`google_brand`, `google_nonbrand`, `meta`).",
+        "experiment": "Split paid search into brand vs. non-brand, track click-to-renewal cash, and pause any channel >1.25x target CAC.",
+        "guardrail": "Do not scale spend on small samples (<5 paying customers) or unattributed view-through claims."
+      }
+    },
+    {
+      "id": "priority_p0_p1",
+      "label": "Urgent P0 / P1 Issues",
+      "short_label": "Urgent P0/P1",
+      "color": "#E11D48",
+      "description": "Maintainer-tagged critical and high-priority open defects across the codebase.",
+      "open_count": 11,
+      "issues": [
+        {
+          "number": 148341,
+          "title": "[Feature]: Mobile app (iOS/Android beta) has no i18n \u2014 ship the same 17-language UI the Desktop and web dashboard already have",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/148341",
+          "comments": 31,
+          "reactions": 5,
+          "labels": [
+            "type/feature",
+            "P1",
+            "area/i18n"
+          ],
+          "created_at": "2026-11-03T05:15:03Z"
+        },
+        {
+          "number": 164734,
+          "title": "[Bug]: Hermes Mobile beta (build 51) freezes on iPad Pro 12.9\" (5th gen) seconds after connecting; main thread stuck in SwiftUI updates, killed with 0x8BADF00D",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/164734",
+          "comments": 17,
+          "reactions": 2,
+          "labels": [
+            "type/bug",
+            "P1",
+            "awaiting-reporter"
+          ],
+          "created_at": "2026-12-05T22:24:26Z"
+        },
+        {
+          "number": 169598,
+          "title": "macOS desktop: update silently fails when app doesn't quit cleanly before ShipIt swap \u2014 returns on old version with no error",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/169598",
+          "comments": 10,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "P1",
+            "comp/desktop",
+            "os/macos"
+          ],
+          "created_at": "2026-12-14T02:55:01Z"
+        },
+        {
+          "number": 172541,
+          "title": "[Bug][Mobile Android] GPT-Live live mode rejected: client sends session.input_audio.mute without the frameless wire rename (invalid_value)",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/172541",
+          "comments": 8,
+          "reactions": 5,
+          "labels": [
+            "type/bug",
+            "tool/file",
+            "tool/tts",
+            "provider/openai"
+          ],
+          "created_at": "2026-12-18T13:13:47Z"
+        },
+        {
+          "number": 166190,
+          "title": "Shopify connector initiation fails before OAuth URL; Desktop remains Waiting and Reopen does nothing",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/166190",
+          "comments": 7,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "comp/tools",
+            "area/auth",
+            "P1"
+          ],
+          "created_at": "2026-12-08T15:19:06Z"
+        },
+        {
+          "number": 172529,
+          "title": "[Bug]: macOS desktop auto-updater (Squirrel/ShipIt) silently fails every install attempt, then aborts with \"Too many attempts\"",
+          "html_url": "https://github.com/NousResearch/hermes-agent/issues/172529",
+          "comments": 5,
+          "reactions": 0,
+          "labels": [
+            "type/bug",
+            "P1",
+            "comp/desktop",
+            "area/install-update"
+          ],
+          "created_at": "2026-12-18T12:50:45Z"
+        }
+      ],
+      "pm_spec": {
+        "owner": "Engineering & Support Triage",
+        "problem": "P0/P1 issues directly govern release reliability and public sentiment across social and developer communities.",
+        "hypothesis": "Linking P0/P1 burn-down status to every release note lowers support escalation volume and builds enterprise buyer trust.",
+        "metric": "Open P0/P1 count, median time to triage, and repeat-bug reopen rate per release.",
+        "experiment": "Publish a weekly top-5 blocker snapshot paired with exact owner, target release, and workaround links.",
+        "guardrail": "Never close stale P0/P1 items automatically without reproduction confirmation."
+      }
+    }
+  ],
+  "source_note": "Live counts queried directly from the public GitHub Search API for NousResearch/hermes-agent.",
+  "fetched_at_utc": "2026-12-30T02:37:40Z"
+}
